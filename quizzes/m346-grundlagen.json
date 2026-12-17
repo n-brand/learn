@@ -1,0 +1,178 @@
+{
+  "id": "m346-grundlagen",
+  "title": "Cloud-Grundlagen",
+  "module": "M346",
+  "description": "Servicemodelle, IaC, Container, YAML, SSH und Multipass.",
+  "art": "cloud",
+  "color": "blue",
+  "questions": [
+    {
+      "id": "q1",
+      "topic": "Cloud-Servicemodell",
+      "question": "Ein Unternehmen möchte eine Anwendung in der Cloud bereitstellen. Die Entwickler benötigen volle Kontrolle über das Betriebssystem, die Netzwerkkonfiguration und die installierte Software, möchten sich jedoch nicht um die physische Serverhardware kümmern. Welches Cloud-Servicemodell ist für dieses Szenario am besten geeignet?",
+      "options": [
+        {
+          "text": "Platform as a Service (PaaS)",
+          "explanation": "PaaS nimmt dem Entwickler die Verwaltung des zugrunde liegenden Betriebssystems ab und stellt lediglich eine Laufzeitumgebung für den Anwendungscode bereit."
+        },
+        {
+          "text": "Function as a Service (FaaS)",
+          "explanation": "FaaS (Serverless) führt lediglich einzelne Code-Funktionen ereignisgesteuert aus, ohne dass eine Betriebssystemumgebung verwaltet werden kann."
+        },
+        {
+          "text": "Infrastructure as a Service (IaaS)",
+          "explanation": "IaaS stellt grundlegende Rechen- und Netzwerkressourcen als virtuelle Maschinen bereit, wodurch Benutzer volle Kontrolle über das Betriebssystem und die Systemkonfiguration erhalten.",
+          "correct": true
+        },
+        {
+          "text": "Software as a Service (SaaS)",
+          "explanation": "SaaS bietet eine fertig einsatzbereite Anwendung über das Internet, bei der der Endnutzer keinerlei Kontrolle über die zugrundeliegende Infrastruktur oder das Betriebssystem hat."
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "topic": "Cloud-Betriebsmodell",
+      "question": "Eine Organisation betreibt vertrauliche Daten im eigenen Rechenzentrum. Während saisonaler Lastspitzen lagert sie unkritische Rechenprozesse dynamisch an einen öffentlichen Cloud-Anbieter aus (Cloud Bursting). Welchem Cloud-Betriebsmodell entspricht diese Architektur?",
+      "options": [
+        {
+          "text": "Private Cloud",
+          "explanation": "Eine rein private Cloud wird ausschliesslich für eine Organisation betrieben und nutzt keine dynamische Auslagerung an öffentliche Cloud-Provider."
+        },
+        {
+          "text": "Community Cloud",
+          "explanation": "Eine Community Cloud wird von mehreren Organisationen mit gemeinsamen Interessen oder Compliance-Anforderungen geteilt, stellt jedoch keine Kombination aus lokaler und externer Cloud dar."
+        },
+        {
+          "text": "Public Cloud",
+          "explanation": "Bei einer Public Cloud stehen sämtliche Ressourcen exklusiv beim externen Anbieter und werden über das öffentliche Internet bereitgestellt, ohne feste Einbindung lokaler Server."
+        },
+        {
+          "text": "Hybrid Cloud",
+          "explanation": "Eine Hybrid Cloud kombiniert private Infrastrukturen (On-Premises/Private Cloud) mit öffentlichen Cloud-Diensten, um Flexibilität und Skalierbarkeit zu gewährleisten.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "topic": "Deklarativ vs. imperativ (IaC)",
+      "question": "Moderne Infrastructure as Code (IaC) Tools wie OpenTofu nutzen einen deklarativen Ansatz. Was unterscheidet diesen Ansatz grundlegend von einem imperativen Ansatz?",
+      "options": [
+        {
+          "text": "Bei einem deklarativen Ansatz müssen Änderungen an der Infrastruktur stets manuell über das Web-GUI des Anbieters bestätigt werden.",
+          "explanation": "IaC zielt auf vollständige Automatisierung ab; eine manuelle Bestätigung im Web-GUI widerspricht dem Grundgedanken."
+        },
+        {
+          "text": "Deklarative Tools können nur lokal auf einem physischen Rechner ausgeführt werden und unterstützen keine Cloud-Provider.",
+          "explanation": "Deklarative IaC-Tools wie OpenTofu wurden speziell für die Automatisierung und Bereitstellung bei Cloud-Providern entwickelt."
+        },
+        {
+          "text": "Der Benutzer beschreibt den gewünschten Zielzustand der Infrastruktur, während das Tool die notwendigen Schritte zur Erreichung selbst berechnet.",
+          "explanation": "Beim deklarativen Ansatz wird das Ergebnis definiert; das IaC-Tool vergleicht Ist- und Soll-Zustand und führt die erforderlichen Befehle automatisch aus.",
+          "correct": true
+        },
+        {
+          "text": "Der Benutzer muss eine exakte Abfolge von Schritt-für-Schritt-Befehlen vorgeben, die nacheinander abgearbeitet werden.",
+          "explanation": "Das vorgegebene Schritt-für-Schritt-Abarbeiten entspricht dem imperativen Ansatz (z. B. in Shell-Skripten), nicht dem deklarativen."
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "topic": "VM vs. Container",
+      "question": "Im Rahmen des Moduls m346 werden lokale Testumgebungen mit VMs (z. B. via Multipass) aufgebaut. Was ist der wesentliche architektonische Unterschied zwischen einer virtuellen Maschine und einem Container?",
+      "options": [
+        {
+          "text": "Container bieten eine stärkere hardwareseitige Isolation als virtuelle Maschinen.",
+          "explanation": "Virtuelle Maschinen bieten aufgrund der vollständigen Virtualisierung inklusive eigenem Kernel eine stärkere Isolation als Container."
+        },
+        {
+          "text": "Eine VM beinhaltet ein vollständiges Gast-Betriebssystem inklusive eigenem Kernel, während Container den Kernel des Host-Betriebssystems teilen.",
+          "explanation": "Hypervisor-basierte VMs virtualisieren die gesamte Hardware und führen ein eigenes Betriebssystem aus, wohingegen Container auf Prozessisolierung auf demselben Host-Kernel setzen.",
+          "correct": true
+        },
+        {
+          "text": "Container benötigen zwingend einen Typ-1-Hypervisor, während virtuelle Maschinen direkt auf dem Prozessor ausgeführt werden.",
+          "explanation": "Typ-1-Hypervisoren werden für virtuelle Maschinen verwendet, wohingegen Container Container-Engines (wie Docker) nutzen und keinen Hypervisor benötigen."
+        },
+        {
+          "text": "Virtuelle Maschinen nutzen keine Ressourcenbeschränkungen für CPU und RAM, während Container stets dynamisch skaliert werden.",
+          "explanation": "Sowohl für VMs als auch für Container können CPU- und Arbeitsspeicher-Limits streng zugewiesen und begrenzt werden."
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "topic": "YAML-Syntax",
+      "question": "Sowohl `cloud-init` als auch Ansible verwenden YAML als Format für Konfigurationsdateien. Welche Regel bezüglich der Syntax ist in YAML zwingend einzuhalten?",
+      "options": [
+        {
+          "text": "Kommentare werden mit zwei Schrägstrichen (`//`) eingeleitet.",
+          "explanation": "In YAML werden Kommentare mit dem Rautenzeichen (`#`) eingeleitet, nicht mit Schrägstrichen."
+        },
+        {
+          "text": "Strukturelle Hierarchien müssen durch Einrückungen mit Leerzeichen gebildet werden; Tabulatoren sind nicht erlaubt.",
+          "explanation": "YAML nutzt die Einrückung zur Definition von Blöcken. Die Verwendung von Tabulatoren führt zu Syntaxfehlern und ist laut Spezifikation unzulässig.",
+          "correct": true
+        },
+        {
+          "text": "Jede Konfigurationszeile muss zwingend mit einem Semikolon enden.",
+          "explanation": "YAML benötigt keine Zeilenendzeichen wie Semikolons, da die Struktur über Zeilenumbrüche und Einrückungen definiert wird."
+        },
+        {
+          "text": "Sämtliche Werte und Schlüssel müssen in geschweifte Klammern eingeschlossen werden.",
+          "explanation": "Geschweifte Klammern werden in YAML nur optional für Inline-Maps verwendet, sind aber im Standard-Format nicht erforderlich."
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "topic": "SSH-Schlüsselpaar",
+      "question": "Für die sichere administrative Anmeldung an einer Linux-Cloud-Instanz wird ein SSH-Schlüsselpaar erzeugt. Welcher Teil dieses Schlüsselpaars muss auf der Zielinstanz hinterlegt werden?",
+      "options": [
+        {
+          "text": "Der symmetrische Hauptschlüssel (Master Secret Key)",
+          "explanation": "Asymmetrische Verschlüsselungsverfahren wie SSH nutzen Schlüsselpaare aus Public und Private Key, keinen gemeinsamen Master Secret Key zur Authentifizierung."
+        },
+        {
+          "text": "Das SSL-Stammzertifikat der Cloud-CA",
+          "explanation": "Für die Standard-SSH-Schlüsselauthentifizierung ist kein SSL-Zertifikat einer Zertifizierungsstelle erforderlich."
+        },
+        {
+          "text": "Der private Schlüssel (Private Key)",
+          "explanation": "Der Private Key muss geheim gehalten werden und verbleibt sicher auf dem Client-Rechner des Administrators."
+        },
+        {
+          "text": "Der öffentliche Schlüssel (Public Key)",
+          "explanation": "Der Public Key wird auf dem Server (z. B. in `~/.ssh/authorized_keys`) hinterlegt, um eingehende Anmeldeversuche mit dem passenden Private Key zu überprüfen.",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "topic": "Multipass",
+      "question": "Im Rahmen der Entwicklung von Cloud-Konfigurationen wird das Tool Multipass eingesetzt. Welche primäre Funktion erfüllt Multipass auf einem lokalen Entwickler-PC?",
+      "options": [
+        {
+          "text": "Es analysiert den Quellcode von Ansible-Playbooks auf Sicherheitslücken.",
+          "explanation": "Statische Code-Analysen werden von Linter-Tools durchgeführt, nicht von Multipass."
+        },
+        {
+          "text": "Es ermöglicht das schnelle Erstellen und Steuern von cloud-ähnlichen Ubuntu-VMs über eine einfache Befehlszeile.",
+          "explanation": "Multipass ist ein Leichtgewicht-Orchestrierungstool für lokale Ubuntu-VMs, um Cloud-Szenarien lokal zu testen.",
+          "correct": true
+        },
+        {
+          "text": "Es konvertiert YAML-Dateien automatisch in JSON-Formate für die AWS CLI.",
+          "explanation": "Multipass ist für das Management von virtuellen Maschinen zuständig und dient nicht der Dateiformat-Konvertierung."
+        },
+        {
+          "text": "Es fungiert als Datenbank-Cluster zur Speicherung von Produktionsdaten in der AWS-Cloud.",
+          "explanation": "Multipass ist ein lokales Virtualisierungstool und dient nicht als Cloud-Datenbankdienst."
+        }
+      ]
+    }
+  ]
+}
